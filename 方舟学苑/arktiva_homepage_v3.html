@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方舟学苑 Arktiva | 让每个团队都拥有 AI 增长引擎</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#4F46E5;
+  --primary2:#6366F1;
+  --primary-light:#EEF2FF;
+  --gold:#F59E0B;
+  --gold2:#FBBF24;
+  --gold-light:#FFFBEB;
+  --bg:#FFFFFF;
+  --bg2:#F8FAFC;
+  --bg3:#F1F5F9;
+  --text:#1E293B;
+  --text2:#475569;
+  --text3:#64748B;
+  --text4:#94A3B8;
+  --border:#E2E8F0;
+  --border2:#F1F5F9;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.05);
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,0.06),0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:0 10px 25px rgba(0,0,0,0.08),0 4px 10px rgba(0,0,0,0.04);
+  --shadow-xl:0 20px 50px rgba(0,0,0,0.1);
+  --radius:12px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;
+  color:var(--text);line-height:1.6;background:var(--bg);overflow-x:hidden;
+}
+
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:16px 5%;transition:all .3s;
+  background:transparent;
+}
+.nav.scrolled{
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);padding:12px 5%;
+  box-shadow:var(--shadow-sm);
+}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(79,70,229,0.3);
+}
+.logo-icon svg{width:20px;height:20px}
+.logo-text .cn{font-size:18px;font-weight:700;color:var(--text);letter-spacing:1px}
+.logo-text .en{font-size:10px;color:var(--primary);letter-spacing:2px;font-weight:600}
+.nav.scrolled .logo-text .cn{color:var(--text)}
+.nav:not(.scrolled) .logo-text .cn{color:#fff}
+.nav:not(.scrolled) .logo-text .en{color:var(--gold2)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{
+  color:rgba(255,255,255,0.85);text-decoration:none;font-size:14px;font-weight:500;
+  position:relative;transition:.3s;
+}
+.nav.scrolled .nav-links a{color:var(--text2)}
+.nav-links a:hover{color:var(--primary)}
+.nav.scrolled .nav-links a:hover{color:var(--primary)}
+.nav-cta{
+  padding:9px 20px;background:var(--gold);color:#fff!important;
+  border-radius:50px;font-weight:600;font-size:13px!important;
+  transition:.3s;box-shadow:0 2px 8px rgba(245,158,11,0.3);
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,158,11,0.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:1001}
+.burger span{width:24px;height:2px;background:#fff;transition:.3s;border-radius:2px}
+.nav.scrolled .burger span{background:var(--text)}
+.burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Hero */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(160deg,#312E81 0%,#4F46E5 40%,#6366F1 70%,#818CF8 100%);
+  overflow:hidden;padding:120px 5% 80px;color:#fff;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(245,158,11,0.12) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 20%,rgba(99,102,241,0.2) 0%,transparent 40%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);
+}
+#particles{position:absolute;inset:0;z-index:1}
+.hero-inner{
+  max-width:1280px;margin:0 auto;width:100%;position:relative;z-index:2;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);border-radius:50px;
+  font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:28px;
+}
+.hero-badge .dot{width:7px;height:7px;background:#34D399;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:20px;letter-spacing:-0.5px}
+.hero h1 .em{color:var(--gold2)}
+.hero .sub{font-size:17px;color:rgba(255,255,255,0.8);margin-bottom:12px;line-height:1.7}
+.hero .platform{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:36px;padding-left:12px;border-left:2px solid var(--gold)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:.3s}
+.btn-primary{background:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(245,158,11,0.35)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,158,11,0.4)}
+.btn-outline{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.btn-outline:hover{background:rgba(255,255,255,0.18);transform:translateY(-2px)}
+.btn-solid{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,0.3)}
+.btn-solid:hover{background:var(--primary2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,0.4)}
+
+/* Hero Visual */
+.hero-visual{position:relative;height:460px;display:flex;align-items:center;justify-content:center}
+.hero-card{
+  width:100%;max-width:480px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius-xl);padding:28px;backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  animation:floatCard 6s ease-in-out infinite;
+}
+.hero-card-inner{
+  background:rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:18px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.hero-card-row{display:flex;gap:12px;margin-bottom:12px}
+.hero-card-row:last-child{margin-bottom:0}
+.hero-card-cell{
+  flex:1;height:40px;border-radius:var(--radius);
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);
+}
+.hero-card-cell.gold{background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.25)}
+.hero-card-cell.primary{background:rgba(99,102,241,0.15);border-color:rgba(99,102,241,0.25)}
+.hero-card-cell.tall{height:70px}
+.hero-chip{
+  position:absolute;border-radius:var(--radius);padding:10px 16px;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);box-shadow:var(--shadow-md);
+  animation:floatChip 5s ease-in-out infinite;
+}
+.chip1{top:8%;left:0;animation-delay:0s}
+.chip2{right:0;top:44%;animation-delay:1.5s}
+.chip3{left:10%;bottom:8%;animation-delay:3s}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Sections */
+.section{padding:100px 5%}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:64px}
+.section-tag{
+  display:inline-block;padding:5px 14px;background:var(--primary-light);
+  color:var(--primary);border-radius:50px;font-size:12px;font-weight:600;
+  letter-spacing:1.5px;margin-bottom:16px;
+}
+.section h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;color:var(--text);margin-bottom:14px;letter-spacing:-0.5px}
+.section h2 .grad{background:linear-gradient(135deg,var(--primary),#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section .desc{color:var(--text3);font-size:16px;max-width:640px;margin:0 auto}
+
+/* Intro */
+.intro{background:var(--bg2)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.intro-text h3{font-size:26px;color:var(--text);margin-bottom:18px;line-height:1.4;font-weight:700}
+.intro-text p{color:var(--text3);font-size:15px;margin-bottom:14px;line-height:1.8}
+.intro-points{margin-top:32px;display:grid;gap:18px}
+.intro-point{display:flex;gap:14px;align-items:flex-start}
+.intro-point .num{
+  flex-shrink:0;width:34px;height:34px;border-radius:8px;
+  background:var(--primary-light);color:var(--primary);
+  font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.intro-point h4{font-size:15px;color:var(--text);margin-bottom:3px;font-weight:600}
+.intro-point p{margin:0;font-size:13px;color:var(--text4)}
+.intro-visual{
+  background:linear-gradient(135deg,var(--primary),#7C3AED);
+  border-radius:var(--radius-xl);padding:32px;color:#fff;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-xl);
+}
+.intro-visual::before{
+  content:'';position:absolute;top:-40%;right:-20%;
+  width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,0.13),transparent 70%);
+}
+.train-block{position:relative;z-index:1;margin-bottom:18px;padding:18px;background:rgba(255,255,255,0.08);border-radius:var(--radius);border:1px solid rgba(255,255,255,0.1)}
+.train-block:last-child{margin-bottom:0}
+.train-block h5{color:var(--gold2);font-size:13px;letter-spacing:1px;margin-bottom:14px;font-weight:600}
+.train-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px}
+.train-row:last-child{border:none}
+.train-row span:last-child{color:rgba(255,255,255,0.5);font-size:12px}
+
+/* Fit */
+.fit{background:var(--bg)}
+.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fit-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:32px 28px;transition:.3s;position:relative;overflow:hidden;
+}
+.fit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+.fit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2));transform:scaleX(0);transition:.4s;transform-origin:left}
+.fit-card:hover::before{transform:scaleX(1)}
+.fit-card h3{font-size:20px;color:var(--text);margin-bottom:10px;font-weight:700}
+.fit-card p{font-size:14px;color:var(--text3);margin-bottom:16px;line-height:1.7}
+.fit-tag{display:inline-block;font-size:12px;padding:5px 12px;border-radius:50px;background:var(--primary-light);color:var(--primary);font-weight:500}
+
+/* Modules */
+.modules{background:var(--bg2)}
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.module-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:32px 26px;position:relative;transition:.3s;overflow:hidden;
+}
+.module-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary-light)}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--gold));transform:scaleX(0);transition:.4s;transform-origin:left}
+.module-card:hover::before{transform:scaleX(1)}
+.module-icon{width:52px;height:52px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:.3s}
+.module-icon svg{width:26px;height:26px;color:var(--primary)}
+.module-card:hover .module-icon{background:var(--primary)}
+.module-card:hover .module-icon svg{color:#fff}
+.module-num{position:absolute;top:22px;right:24px;font-size:44px;font-weight:800;color:var(--bg3);line-height:1;transition:.3s}
+.module-card:hover .module-num{color:var(--primary-light)}
+.module-card h3{font-size:18px;color:var(--text);margin-bottom:10px;font-weight:700}
+.module-card p{color:var(--text3);font-size:13px;line-height:1.7;margin-bottom:16px}
+.module-tags{display:flex;flex-wrap:wrap;gap:6px}
+.module-tags span{font-size:11px;padding:4px 10px;background:var(--bg2);color:var(--text3);border-radius:50px;transition:.3s}
+.module-card:hover .module-tags span{background:var(--primary-light);color:var(--primary)}
+
+/* Data Banner */
+.data-banner{
+  margin-top:44px;background:linear-gradient(135deg,#312E81,#4F46E5);
+  border-radius:var(--radius-xl);padding:48px;color:#fff;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.data-banner::before{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,0.12),transparent 70%);top:-80px;right:-40px}
+.data-banner h3{font-size:26px;margin-bottom:12px;position:relative;font-weight:700}
+.data-banner p{color:rgba(255,255,255,0.7);position:relative;margin-bottom:20px;font-size:14px}
+.data-tabs{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.data-tabs span{padding:7px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:50px;font-size:12px}
+.chart-mock{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.bar{background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:14px 10px;border:1px solid rgba(255,255,255,0.08)}
+.bar .label{font-size:10px;color:rgba(255,255,255,0.5);margin-bottom:6px;letter-spacing:1px}
+.bar .val{font-size:20px;font-weight:700;color:var(--gold2);margin-bottom:8px}
+.bar .progress{height:3px;background:rgba(255,255,255,0.08);border-radius:50px;overflow:hidden}
+.bar .progress div{height:100%;background:linear-gradient(90deg,var(--primary2),var(--gold));border-radius:50px}
+
+/* Stats */
+.stats{background:linear-gradient(135deg,#312E81,#4F46E5);color:#fff;position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative}
+.stat{text-align:center;padding:30px}
+.stat .num{font-size:52px;font-weight:800;background:linear-gradient(135deg,#A5B4FC,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px}
+.stat .suffix{font-size:22px;color:var(--gold);font-weight:600;margin-left:4px}
+.stat .label{color:rgba(255,255,255,0.65);font-size:14px;letter-spacing:1px}
+
+/* Cases */
+.cases{background:var(--bg)}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.case-card{background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);padding:28px 24px;transition:.3s}
+.case-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.case-head{font-size:11px;color:var(--primary);letter-spacing:1px;margin-bottom:12px;font-weight:600}
+.case-card h3{font-size:18px;color:var(--text);margin-bottom:10px;font-weight:700}
+.case-card p{font-size:14px;color:var(--text3);margin-bottom:14px;line-height:1.7}
+.case-metric{display:block;font-size:14px;color:var(--primary);font-weight:700}
+
+/* Video */
+.video-section{background:var(--bg2)}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.video-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:.3s}
+.video-card:hover{box-shadow:var(--shadow-md)}
+.video-card h3{font-size:18px;color:var(--text);margin-bottom:8px;font-weight:700}
+.video-card p{font-size:13px;color:var(--text4);margin-bottom:16px}
+.video-drop{position:relative;min-height:260px;border:1.5px dashed var(--border);border-radius:var(--radius-lg);background:var(--bg2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;transition:.3s}
+.video-drop:hover{border-color:var(--primary);background:var(--primary-light)}
+.video-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.video-placeholder{pointer-events:none}
+.upload-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;background:var(--primary-light);color:var(--primary);font-weight:700;font-size:16px}
+.upload-tip{font-size:13px;color:var(--text4)}
+.upload-btn{display:inline-block;margin-top:10px;font-size:12px;color:var(--primary);padding:6px 14px;border-radius:50px;background:var(--primary-light);font-weight:500}
+.video-preview{width:100%;max-height:220px;border-radius:var(--radius);display:none;background:var(--bg3)}
+.video-drop.has-video .video-placeholder{display:none}
+.video-drop.has-video .video-preview{display:block}
+
+/* CTA */
+.cta{padding:100px 5%;background:var(--bg);text-align:center}
+.cta-box{max-width:800px;margin:0 auto;background:linear-gradient(135deg,#312E81,#4F46E5);border-radius:var(--radius-xl);padding:64px 48px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-xl)}
+.cta-box::before{content:'';position:absolute;width:350px;height:350px;background:radial-gradient(circle,rgba(245,158,11,0.12),transparent 70%);top:-120px;right:-80px}
+.cta-box::after{content:'';position:absolute;width:350px;height:350px;background:radial-gradient(circle,rgba(99,102,241,0.12),transparent 70%);bottom:-120px;left:-80px}
+.cta-box h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:14px;position:relative;font-weight:800;color:#fff}
+.cta-box p{font-size:15px;color:rgba(255,255,255,0.7);margin-bottom:32px;position:relative}
+.cta-box .hero-btns{justify-content:center;position:relative}
+
+/* Footer */
+.footer{background:#0F172A;color:rgba(255,255,255,0.7);padding:70px 5% 30px}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:50px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.footer-brand .logo{margin-bottom:16px}
+.footer-brand p{font-size:13px;line-height:1.8;color:rgba(255,255,255,0.45);margin-bottom:12px}
+.footer-brand .company{font-size:11px;color:rgba(255,255,255,0.3)}
+.footer h4{color:#fff;font-size:14px;margin-bottom:18px;font-weight:600}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:13px;transition:.3s}
+.footer ul a:hover{color:var(--gold2)}
+.sub-form{display:flex;gap:8px;margin-top:8px}
+.sub-form input{flex:1;padding:11px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:50px;color:#fff;font-size:13px;outline:none}
+.sub-form input::placeholder{color:rgba(255,255,255,0.3)}
+.sub-form input:focus{border-color:var(--primary)}
+.sub-form button{padding:11px 20px;background:var(--gold);border:none;border-radius:50px;color:#fff;font-weight:600;cursor:pointer;font-size:13px;transition:.3s;white-space:nowrap}
+.sub-form button:hover{background:var(--gold2);transform:translateY(-1px)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-bottom a{color:rgba(255,255,255,0.3);text-decoration:none;margin-left:16px;transition:.3s}
+.footer-bottom a:hover{color:var(--gold2)}
+
+/* Reveal */
+.reveal{opacity:0;transition:all .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.from-bottom{transform:translateY(50px)}
+.reveal.from-left{transform:translateX(-50px)}
+.reveal.from-right{transform:translateX(50px)}
+.reveal.from-scale{transform:scale(.92)}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:992px){
+  .hero-inner,.intro-grid,.data-banner,.cases-grid,.video-grid{grid-template-columns:1fr}
+  .hero-visual{height:380px;margin-top:20px}
+  .modules-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .chart-mock{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .nav-links{position:fixed;top:60px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,0.96);padding:28px;gap:20px;transform:translateY(-150%);transition:.4s;border-top:1px solid var(--border);box-shadow:var(--shadow-lg)}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{color:var(--text)!important}
+  .burger{display:flex}
+  .section{padding:70px 5%}
+  .modules-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat .num{font-size:40px}
+  .fit-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .data-banner,.cta-box{padding:36px 22px}
+  .hero{padding-top:100px}
+  .hero h1{font-size:30px}
+  .hero .sub{font-size:15px}
+  .chip1,.chip2,.chip3{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 12v8h14v-8"/><path d="M10 20v-6h4v6"/></svg></div>
+      <div class="logo-text"><div class="cn">方舟学苑</div><div class="en">ARKTIVA</div></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#intro">学习体系</a>
+      <a href="#fit">适用对象</a>
+      <a href="#modules">核心模块</a>
+      <a href="#cases">案例成果</a>
+      <a href="#media">视频展示</a>
+      <a href="#cta" class="nav-cta">预约体验课</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span>已服务 100+ 团队 · 企业 AI 实战学习平台</div>
+      <h1>让每个团队都拥有<br><span class="em">AI 增长引擎</span></h1>
+      <p class="sub">方舟学苑围绕培训、实操、复盘与增长四步法，<br>帮助组织从会用工具，升级到会做结果。</p>
+      <div class="platform">全迅云驱动 · 企业学习到业务转化一体化体系</div>
+      <div class="hero-btns">
+        <a href="#cta" class="btn btn-primary">预约体验课 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#modules" class="btn btn-outline">查看课程地图</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-chip chip1">智能协同</div>
+      <div class="hero-chip chip2">实战复盘</div>
+      <div class="hero-chip chip3">增长飞轮</div>
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-row"><div class="hero-card-cell gold"></div><div class="hero-card-cell primary"></div></div>
+          <div class="hero-card-row"><div class="hero-card-cell tall"></div><div class="hero-card-cell tall primary"></div></div>
+          <div class="hero-card-row"><div class="hero-card-cell"></div><div class="hero-card-cell gold"></div><div class="hero-card-cell"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section intro" id="intro">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag">ABOUT ARKTIVA</div>
+      <h2>双中心驱动 · <span class="grad">打通学习到业务转化</span></h2>
+      <p class="desc">围绕营销培训中心与经营培训中心，方舟学苑为代理伙伴与经营团队构建岗位化、场景化、数据化的完整成长路径。</p>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-text reveal from-left">
+        <h3>从会用工具到会做结果<br>打造可复制的 AI 增长机制</h3>
+        <p>Arktiva 坚信，在大模型重塑商业的时代，组织真正的竞争力来自持续进化的人与方法，而不是单点工具。</p>
+        <p>我们将课程训练、任务实操、过程复盘和业务验证打通，让每位学员都能把学习成果转化为可执行的增长动作。</p>
+        <div class="intro-points">
+          <div class="intro-point"><div class="num">01</div><div><h4>体系化课程</h4><p>从 AI 通识到岗位实战，按阶段学习，稳步进阶</p></div></div>
+          <div class="intro-point"><div class="num">02</div><div><h4>实战化场景</h4><p>结合社媒运营、销售动作与交付流程开展任务演练</p></div></div>
+          <div class="intro-point"><div class="num">03</div><div><h4>数据化驱动</h4><p>学习进度、内容产能、业务转化全链路可追踪</p></div></div>
+        </div>
+      </div>
+      <div class="intro-visual reveal from-right">
+        <div class="train-block"><h5>◆ 营销培训中心</h5>
+          <div class="train-row"><span>意向代理训练</span><span>认知搭建 · 快速切入</span></div>
+          <div class="train-row"><span>签约代理训练</span><span>拓客打法 · 成交转化</span></div>
+        </div>
+        <div class="train-block"><h5>◆ 经营培训中心</h5>
+          <div class="train-row"><span>工作计划 · 课程资源</span><span>排期 · 任务 · 复盘</span></div>
+          <div class="train-row"><span>产品知识 · 行业调研</span><span>认知 · 洞察 · 策略</span></div>
+          <div class="train-row"><span>社媒运营 · 测试开发</span><span>内容 · 工具 · 增长</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="section fit" id="fit">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag">WHO IT'S FOR</div>
+      <h2>谁最适合加入 <span class="grad">方舟学苑</span></h2>
+      <p class="desc">无论你处于业务拓展、团队经营还是组织升级阶段，都可以找到匹配的学习路径和增长方案。</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card reveal from-bottom"><h3>意向代理</h3><p>快速建立 AI 认知与市场判断，明确切入点，缩短从观望到行动的周期。</p><span class="fit-tag">目标：完成从 0 到 1 起步</span></div>
+      <div class="fit-card reveal from-bottom"><h3>签约代理</h3><p>通过标准化训练与实战模板，提升拓客效率、内容产能和成交转化表现。</p><span class="fit-tag">目标：稳定提升转化效率</span></div>
+      <div class="fit-card reveal from-bottom"><h3>经营团队</h3><p>沉淀可复制的学习与复盘机制，打造长期可持续的组织增长引擎。</p><span class="fit-tag">目标：建立增长飞轮</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section modules" id="modules">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag">CORE MODULES</div>
+      <h2>六大核心模块 · <span class="grad">覆盖经营全链路</span></h2>
+      <p class="desc">从目标拆解到动作执行，再到数据复盘，围绕六大模块构建完整、可落地、可复制的经营赋能体系。</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">01</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div>
+        <h3>工作计划</h3>
+        <p>将年度目标拆解为周节奏与任务卡，确保每个训练动作能落地、能复盘、能持续优化。</p>
+        <div class="module-tags"><span>规划</span><span>排期</span><span>复盘</span></div>
+      </div>
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">02</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <h3>课程资源</h3>
+        <p>覆盖 AI 通识、岗位应用、新人起步与高阶实战，课程体系按岗位需求持续更新。</p>
+        <div class="module-tags"><span>AI 通识</span><span>岗位应用</span><span>新人培训</span><span>高阶班</span></div>
+      </div>
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">03</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+        <h3>产品知识</h3>
+        <p>聚焦平台能力、场景价值与策略表达，帮助一线团队提升专业度和客户沟通效率。</p>
+        <div class="module-tags"><span>平台功能</span><span>模型能力</span><span>定价体系</span></div>
+      </div>
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">04</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v3l2 2"/></svg></div>
+        <h3>行业调研</h3>
+        <p>持续追踪竞品动态与行业趋势，洞察客户真实需求，为产品定位与营销动作提供依据。</p>
+        <div class="module-tags"><span>竞品追踪</span><span>行业趋势</span><span>需求调研</span></div>
+      </div>
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">05</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8l5 3-5 3z" fill="currentColor"/></svg></div>
+        <h3>社媒运营</h3>
+        <p>围绕图文、短视频、直播与数字人，打造可复用的内容生产流程，放大公私域增长效率。</p>
+        <div class="module-tags"><span>图文笔记</span><span>短片</span><span>数字人</span><span>AI 视频</span></div>
+      </div>
+      <div class="module-card reveal from-bottom">
+        <div class="module-num">06</div>
+        <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>测试开发</h3>
+        <p>沉淀提效工具、自建站方案与数据看板，让一线团队也能拥有持续迭代的增长装备。</p>
+        <div class="module-tags"><span>提效工具</span><span>自建站</span><span>数据看板</span></div>
+      </div>
+    </div>
+    <div class="data-banner reveal from-scale">
+      <div>
+        <div class="section-tag" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);margin-bottom:14px">DATA ANALYSIS</div>
+        <h3>用数据驱动每一次训练升级</h3>
+        <p>实时追踪完课率、活跃度、内容表现与业务转化，帮助团队持续优化动作并复用成功经验。</p>
+        <div class="data-tabs"><span>培训效果</span><span>学员数据</span><span>社媒数据</span><span>业务数据</span></div>
+      </div>
+      <div class="chart-mock">
+        <div class="bar"><div class="label">完课率</div><div class="val">92%</div><div class="progress"><div style="width:92%"></div></div></div>
+        <div class="bar"><div class="label">活跃学员</div><div class="val">3.2K</div><div class="progress"><div style="width:78%"></div></div></div>
+        <div class="bar"><div class="label">社媒曝光</div><div class="val">1.8M</div><div class="progress"><div style="width:85%"></div></div></div>
+        <div class="bar"><div class="label">转化率</div><div class="val">26%</div><div class="progress"><div style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section stats" id="stats">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9)">PLATFORM DATA</div>
+      <h2 style="color:#fff">数据见证成长 <span class="grad">不止于学习</span></h2>
+      <p class="desc" style="color:rgba(255,255,255,0.7)">从课程训练到业务表现，方舟学苑持续陪伴每个团队进入稳定增长周期。</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal from-bottom"><div class="num"><span class="counter" data-target="280">0</span><span class="suffix">+</span></div><div class="label">精品课程</div></div>
+      <div class="stat reveal from-bottom"><div class="num"><span class="counter" data-target="12000">0</span><span class="suffix">+</span></div><div class="label">累计学员</div></div>
+      <div class="stat reveal from-bottom"><div class="num"><span class="counter" data-target="460">0</span><span class="suffix">+</span></div><div class="label">训练营期数</div></div>
+      <div class="stat reveal from-bottom"><div class="num"><span class="counter" data-target="320">0</span><span class="suffix">+</span></div><div class="label">业务增长案例</div></div>
+    </div</div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section cases" id="cases">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag">SUCCESS CASES</div>
+      <h2>真实案例 · <span class="grad">看到变化再做决策</span></h2>
+      <p class="desc">从团队训练到业务增长，我们用可验证的结果帮助伙伴建立信心并持续放大成果。</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal from-bottom">
+        <div class="case-head">代理增长案例</div>
+        <h3>华东某新签团队</h3>
+        <p>通过 30 天训练营与脚本库落地，短视频内容产能和有效咨询量同步提升。</p>
+        <span class="case-metric">线索转化率 12% → 23%</span>
+      </div>
+      <div class="case-card reveal from-bottom">
+        <div class="case-head">经营提效案例</div>
+        <h3>区域经营团队</h3>
+        <p>搭建周计划与复盘机制后，跨岗位协同效率明显改善，执行稳定性显著提高。</p>
+        <span class="case-metric">任务按期完成率提升 41%</span>
+      </div>
+      <div class="case-card reveal from-bottom">
+        <div class="case-head">社媒增长案例</div>
+        <h3>内容运营小组</h3>
+        <p>引入模板化内容生产流程后，持续产出优质内容并提升公域曝光与私域承接。</p>
+        <span class="case-metric">月均曝光提升 2.4 倍</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="section video-section" id="media">
+  <div class="section-inner">
+    <div class="section-head reveal from-bottom">
+      <div class="section-tag">VIDEO SHOWCASE</div>
+      <h2>视频展示位 · <span class="grad">支持直接上传替换</span></h2>
+      <p class="desc">预留两个视频展示框，可上传产品演示、学员案例或品牌介绍视频，后续可接入正式媒体库。</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal from-bottom">
+        <h3>视频框 01 · 平台能力演示</h3>
+        <p>建议上传 16:9 横版视频，时长 30-90 秒，突出平台价值与操作流程。</p>
+        <label class="video-drop">
+          <input class="video-input" type="file" accept="video/*">
+          <div class="video-placeholder">
+            <div class="upload-icon">01</div>
+            <div class="upload-tip">点击或拖拽上传视频文件（MP4 / MOV）</div>
+            <span class="upload-btn">上传视频</span>
+          </div>
+          <video class="video-preview" controls preload="metadata"></video>
+        </label>
+      </div>
+      <div class="video-card reveal from-bottom">
+        <h3>视频框 02 · 客户案例成果</h3>
+        <p>建议展示训练前后变化，包含数据提升或团队实操片段，增强信任与转化。</p>
+        <label class="video-drop">
+          <input class="video-input" type="file" accept="video/*">
+          <div class="video-placeholder">
+            <div class="upload-icon">02</div>
+            <div class="upload-tip">点击或拖拽上传视频文件（MP4 / MOV）</div>
+            <span class="upload-btn">上传视频</span>
+          </div>
+          <video class="video-preview" controls preload="metadata"></video>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="cta-box reveal from-scale">
+    <h2>现在开始，让团队进入 AI 实战增长周期</h2>
+    <p>领取课程地图与企业训练方案，获取 1v1 能力评估与阶段化提升建议。</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-primary">预约顾问沟通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#modules" class="btn btn-outline">下载课程总览</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 12v8h14v-8"/><path d="M10 20v-6h4v6"/></svg></div>
+          <div class="logo-text"><div class="cn">方舟学苑</div><div class="en">ARKTIVA</div></div>
+        </a>
+        <p>让每个团队都拥有 AI 增长引擎。承载知识方舟，激活人才潜能。</p>
+        <div class="company">&copy; 上海迅力联网络科技有限公司<br>全迅云大模型融合平台</div>
+      </div>
+      <div>
+        <h4>咨询入口</h4>
+        <ul>
+          <li><a href="#">企业内训咨询</a></li>
+          <li><a href="#">代理合作咨询</a></li>
+          <li><a href="#">课程体系介绍</a></li>
+          <li><a href="#">预约顾问沟通</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>课程体系</h4>
+        <ul>
+          <li><a href="#">AI 通识基础</a></li>
+          <li><a href="#">岗位 AI 实战</a></li>
+          <li><a href="#">经营训练营</a></li>
+          <li><a href="#">数据复盘体系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>预约顾问回访</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:12px">留下联系方式，获取课程地图与训练方案建议</p>
+        <form class="sub-form" onsubmit="event.preventDefault();this.querySelector('button').innerText='已提交 &check;';">
+          <input type="text" placeholder="请输入手机号或邮箱" required>
+          <button type="submit">提交预约</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Arktiva 方舟学苑. All Rights Reserved.</div>
+      <div>
+        <a href="#">隐私政策</a>
+        <a href="#">服务协议</a>
+        <a href="#">商务合作</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>30)});
+
+// Burger
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('active');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('active');navLinks.classList.remove('open')}));
+
+// Scroll Reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);io.unobserve(e.target)}
+  })
+},{threshold:0.12});
+reveals.forEach(r=>io.observe(r));
+
+// Counter
+const counters = document.querySelectorAll('.counter');
+const counterIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=+el.dataset.target;
+      const dur=1800;
+      const start=performance.now();
+      const tick=(now)=>{
+        const p=Math.min((now-start)/dur,1);
+        const eased=1-Math.pow(1-p,3);
+        el.textContent=Math.floor(target*eased).toLocaleString();
+        if(p<1)requestAnimationFrame(tick);
+        else el.textContent=target.toLocaleString();
+      };
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>counterIO.observe(c));
+
+// Video upload
+document.querySelectorAll('.video-drop').forEach(drop=>{
+  const input=drop.querySelector('.video-input');
+  const preview=drop.querySelector('.video-preview');
+  input.addEventListener('change',()=>{
+    const file=input.files&&input.files[0];
+    if(!file)return;
+    if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);
+    const url=URL.createObjectURL(file);
+    preview.src=url;
+    preview.dataset.url=url;
+    drop.classList.add('has-video');
+  });
+});
+
+// Particles
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let W,H;
+const palette=[[165,180,252],[129,140,248],[251,191,36],[245,158,11]];
+
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+window.addEventListener('resize',resize);
+resize();
+
+function createParticles(){
+  particles=[];
+  const count=Math.min(50,Math.floor(W*H/22000));
+  for(let i=0;i<count;i++){
+    const c=palette[Math.floor(Math.random()*palette.length)];
+    particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.24,vy:(Math.random()-0.5)*0.24,r:Math.random()*1.2+0.3,o:Math.random()*0.18+0.1,c:c});
+  }
+}
+createParticles();
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.o})`;
+    ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(255,255,255,${0.04*(1-d/110)})`;
+        ctx.lineWidth=0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+window.addEventListener('resize',()=>{resize();createParticles()});
+</script>
+
+</body>
+</html>
